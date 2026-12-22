@@ -1,0 +1,169 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Proposta ANEXOLAB · Emily Psico"><meta property="og:description" content="Prévia do site, app de agendamento, carrosséis e reels."><meta property="og:image" content="https://jhoninexstudio.github.io/emily/assets/og.jpg"><title>Proposta ANEXOLAB — Emily Psico</title>
+<meta name="description" content="Proposta ANEXOLAB para Emily Psico: site vitrine, app de agendamento, dashboard, logo, bio, destaques, carrosséis e reels narrados.">
+<style>
+:root{--bg:#fbfbfd;--surface:#fff;--surface2:#f5f5f7;--ink:#1d2738;--muted:#6e7a8d;--line:rgba(29,39,56,.12);--accent:#0e9fbd;--accent2:#5b35e5;--accent-soft:#efe9ff;--radius:28px;--shadow:0 18px 50px rgba(29,39,56,.08);--dash-bg:#101c2e;--dash-surface:#182a44;--dash-surface2:#1e3454;--dash-ink:#f5f7fc;--dash-muted:#a9b8cf;--dash-line:rgba(255,255,255,.14);--dash-accent:#38c6dd;--dash-accent2:#b9a7e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.032em;font-weight:760;margin:18px 0}
+h2{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.028em;font-weight:740;margin:0 0 14px}
+h3{letter-spacing:-.018em}p,li{font-size:18px;line-height:1.62;color:var(--muted)}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:700;letter-spacing:-.01em;border-radius:999px;padding:16px 28px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 12px 28px rgba(49,90,125,.22);position:relative;overflow:hidden;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(49,90,125,.26)}
+.btn.ghost{background:rgba(255,255,255,.72);color:var(--accent);border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(14px)}
+.chip{display:inline-block;background:var(--accent-soft);color:var(--accent2);font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:.3s}
+.reveal{opacity:0;transform:translateY(24px);transition:.75s cubic-bezier(.2,.8,.2,1)}.reveal.on{opacity:1;transform:none}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 20px}
+.rail figure{flex:0 0 min(76vw,330px);scroll-snap-align:center;margin:0}
+.rail img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow);display:block}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.reels video{width:100%;aspect-ratio:9/16;object-fit:contain;object-position:center;border-radius:24px;border:1px solid var(--line);background:var(--ink);box-shadow:var(--shadow)}
+.color-legend{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.lg{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid var(--line)}
+.lg:before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid var(--line)}
+.lg-light{background:#fff;color:var(--accent)}.lg-light:before{background:linear-gradient(135deg,#fff,var(--accent-soft))}
+.lg-dark{background:var(--dash-bg);color:var(--dash-ink);border-color:var(--dash-line)}.lg-dark:before{background:linear-gradient(135deg,var(--dash-accent),var(--dash-accent2))}
+footer{text-align:center;color:var(--muted);padding:34px 0 0}
+
+.top{height:6px;background:linear-gradient(90deg,#0e9fbd,#5b35e5)}
+.wrap{max-width:1080px;margin:auto;padding:0 20px 90px}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 4px;background:rgba(251,251,253,.78);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:.16em;color:#5b35e5}.brand span{color:#0e9fbd}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:38px;align-items:center;padding:40px 0 54px}
+.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;border-radius:36px;border:1px solid var(--line);box-shadow:var(--shadow)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card b{color:#5b35e5}.num{font-size:42px;font-weight:800;color:#0e9fbd;line-height:1;letter-spacing:-.03em}
+.note{background:#f4f0ff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.phone{max-width:430px;margin:26px auto;border:1px solid var(--line);border-radius:42px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.phone iframe{display:block;width:100%;height:720px;border:0}
+.wide{width:100%;height:auto;object-fit:contain;border-radius:26px;border:1px solid var(--line);display:block}
+.bio{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:center}
+.destaques{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;text-align:center}
+.destaques figure{margin:0}.destaques img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center;display:block;border-radius:50%;border:1px solid var(--line);box-shadow:var(--shadow)}
+.destaques figcaption{font-weight:800;margin-top:10px}.destaques small{display:block;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.35}
+.reels figure{margin:0}.reels figcaption{font-weight:750;margin-top:10px;line-height:1.35}
+.price{font-size:52px;font-weight:800;color:#5b35e5;line-height:1;margin:12px 0;letter-spacing:-.03em}
+.plan.featured{border:1.5px solid #5b35e5;background:linear-gradient(180deg,#f4f0ff,#fff)}
+.tag{display:inline-block;background:#5b35e5;color:#fff;font-weight:800;border-radius:999px;padding:7px 12px;font-size:13px;letter-spacing:.04em}
+.steps{counter-reset:s}.steps .card{position:relative;padding-top:34px}
+.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:22px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0e9fbd,#5b35e5);color:#fff;font-weight:800}
+@media(max-width:760px){.hero,.bio{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.reels{grid-template-columns:1fr 1fr}.destaques{grid-template-columns:repeat(3,1fr)}.phone iframe{height:66vh}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.destaques{grid-template-columns:repeat(2,1fr)}nav{align-items:flex-start;flex-direction:column}}
+</style></head><body><div class="top"></div><div class="wrap">
+<nav><div class="brand">ANEXO<span>LAB</span> STUDIO</div><a class="btn ghost" href="./site/" target="_blank" rel="noopener">Abrir o site ↗</a></nav>
+
+<header class="hero">
+<div><span class="chip">Proposta preparada para Emily Psico</span>
+<h1>Sua vitrine pronta para apresentar o seu trabalho, sem depender só do Instagram.</h1>
+<p>Emily, montamos uma prévia completa com a sua identidade: site navegável, logo, bio nova, destaques, carrosséis variados e reels narrados. Você vê o padrão antes de decidir.</p>
+<div class="actions"><a class="btn" href="./site/" target="_blank" rel="noopener">Ver o seu site →</a><a class="btn ghost" href="#plano">Ver o plano</a></div>
+<p><small>Psicóloga TCC • Joinville + online • CRP 12/25708<br>Imagem de abertura ilustrativa, gerada por IA.</small></p></div>
+<img src="assets/clone/01-hero-clones.jpg" alt="Emily Psico">
+</header>
+
+<section class="reveal"><h2>O diagnóstico em uma frase</h2>
+<p>Você já tem autoridade e conteúdo; falta uma casa própria na internet que transforme quem chega pelo Instagram em agendamento, produto digital e confiança — com um link único na bio.</p>
+<div class="grid3">
+<div class="card"><div class="num">1</div><h3>Link único</h3><p>Site, vitrine e agendamento no mesmo endereço para a bio.</p></div>
+<div class="card"><div class="num">2</div><h3>Produtos digitais</h3><p>Guia da Ansiedade TCC e Diário de Pensamentos prontos para a vitrine.</p></div>
+<div class="card"><div class="num">3</div><h3>Conteúdo pronto</h3><p>Carrosséis e reels no seu sistema visual, sem repetir o mesmo molde.</p></div>
+</div></section>
+
+<section class="reveal"><h2>O seu site, dentro desta proposta</h2>
+<p>Navegue aqui mesmo — abas de temas, respiração interativa, vitrine e reels tocáveis. O botão abre o mesmo site em outra aba, como o paciente vai ver.</p>
+<div class="phone"><iframe src="./site/" title="Site prévia Emily Psico" loading="lazy"></iframe></div>
+<p style="text-align:center"><a class="btn" href="./site/" target="_blank" rel="noopener">Abrir o site em outra aba →</a></p>
+<p><small>Na prévia, pagamento e agendamento são simulação marcada, sem cobrança real.</small></p></section>
+
+
+<section class="reveal" id="app-dashboard"><span class="chip">COM APP DE AGENDAMENTO</span><h2>App de agendamento + dashboard organizado</h2>
+<p>Não é só um botão de WhatsApp. O paciente agenda pelo site e você enxerga tudo em um painel bonito: solicitações novas, agenda de hoje, semana, confirmações, lembretes, pagamentos e vitrine.</p>
+<div class="color-legend"><span class="lg lg-light">Claro = site + app do paciente</span><span class="lg lg-dark">Escuro azul = seu dashboard</span></div>
+<p><small>Mesmo layout em tudo — linhas finas, vidro e botões pill. Só a cor muda: o dashboard é o único escuro, para você nunca confundir a sua área com a do paciente.</small></p>
+<div class="grid3">
+<div class="card"><h3>Paciente agenda</h3><p>Serviço, dia e horário em poucos toques, direto do link da bio.</p></div>
+<div class="card"><h3>Você confirma</h3><p>Dashboard com pendências, reagendamento e ocupação da semana.</p></div>
+<div class="card"><h3>Tudo conectado</h3><p>Site, app, vitrine, gateway e conteúdo no mesmo sistema.</p></div>
+</div>
+<div class="actions"><a class="btn" href="./site/#app-agendamento" target="_blank" rel="noopener">Testar app + dashboard →</a></div>
+<p><small>Demonstração interativa com dados fictícios e iniciais. No sistema final, o dashboard fica protegido por login e nenhum dado de paciente aparece publicamente.</small></p></section>
+
+<section class="reveal"><h2>Artes profissionais — você em todas as frentes</h2><p>Online, consultório e escola na mesma identidade. <b>Imagens ilustrativas geradas por IA</b> a partir da sua foto de perfil. Na versão final entram as suas fotos reais, ou só o que você autorizar.</p><div class="grid3"><img loading="lazy" decoding="async" class="wide" src="assets/clone/02-consultorio-online-clones.jpg" alt="Emily no atendimento online e organizando a agenda"><img loading="lazy" decoding="async" class="wide" src="assets/clone/03-escola-clones.jpg" alt="Emily no ambiente escolar"><img loading="lazy" decoding="async" class="wide" src="assets/clone/04-retrato-profissional-limpo.jpg" alt="Retrato profissional da Emily"></div></section>
+<section class="reveal"><h2>Logo e bio novas</h2>
+<img loading="lazy" decoding="async" class="wide" src="assets/logo-horizontal-enquadrada.jpg" alt="Logo Emily Psico">
+<div class="bio" style="margin-top:24px">
+<img loading="lazy" decoding="async" class="wide" src="assets/bio-mock-enquadrada.jpg" alt="Prévia do perfil com a bio nova">
+<div class="card"><h3>Bio sugerida</h3>
+<p><b>Emily Rosenbrock Pereira | Psicóloga</b><br>TCC • ansiedade e pensamentos<br>Psicóloga escolar em Joinville<br>Atendimento online • CRP 12/25708<br>Agende / conheça a vitrine</p>
+<p>Nome de exibição: <b>Emily Psico | Psicóloga TCC</b><br>Categoria: Psicóloga<br>Link: página vitrine</p></div>
+</div></section>
+
+<section class="reveal"><h2>Destaques grandes, cada um com função</h2>
+<div class="destaques">
+<figure><img loading="lazy" decoding="async" src="assets/destaques/sobre.jpg" alt="Destaque Sobre"><figcaption>Sobre<small>quem é você</small></figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="assets/destaques/tcc.jpg" alt="Destaque TCC"><figcaption>TCC<small>como funciona</small></figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="assets/destaques/ansiedade.jpg" alt="Destaque Ansiedade"><figcaption>Ansiedade<small>sinais e calma</small></figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="assets/destaques/escola.jpg" alt="Destaque Escola"><figcaption>Escola<small>criança e família</small></figcaption></figure>
+<figure><img loading="lazy" decoding="async" src="assets/destaques/agenda.jpg" alt="Destaque Agenda"><figcaption>Agenda<small>como agendar</small></figcaption></figure>
+</div></section>
+
+<section class="reveal"><h2>Carrosséis — 4 prévias, artes variadas</h2>
+<div class="note"><p><b>São 8 carrosséis educativos + 8 reels narrados no pacote completo.</b><br>Nesta prévia você vê <b>apenas 4 de cada</b>, como amostra do padrão. Os demais seguem a mesma identidade e qualidade, variando a arte a cada tema.</p></div>
+
+<h3>1 · Ansiedade não é frescura</h3><div class="rail">
+<figure><img loading="lazy" decoding="async" src="assets/carrosseis/01-ansiedade/slide-1.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/01-ansiedade/slide-2.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/01-ansiedade/slide-3.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/01-ansiedade/slide-4.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/01-ansiedade/slide-5.jpg" alt=""></figure></div>
+
+<h3>2 · Nem todo pensamento é um fato</h3><div class="rail">
+<figure><img loading="lazy" decoding="async" src="assets/carrosseis/02-pensamentos/slide-1.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/02-pensamentos/slide-2.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/02-pensamentos/slide-3.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/02-pensamentos/slide-4.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/02-pensamentos/slide-5.jpg" alt=""></figure></div>
+
+<h3>3 · Respire em 4 tempos</h3><div class="rail">
+<figure><img loading="lazy" decoding="async" src="assets/carrosseis/03-respiracao/slide-1.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/03-respiracao/slide-2.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/03-respiracao/slide-3.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/03-respiracao/slide-4.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/03-respiracao/slide-5.jpg" alt=""></figure></div>
+
+<h3>4 · Comportamento também comunica</h3><div class="rail">
+<figure><img loading="lazy" decoding="async" src="assets/carrosseis/04-escola/slide-1.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/04-escola/slide-2.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/04-escola/slide-3.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/04-escola/slide-4.jpg" alt=""></figure><figure><img loading="lazy" decoding="async" src="assets/carrosseis/04-escola/slide-5.jpg" alt=""></figure></div>
+</section>
+
+<section class="reveal"><h2>Reels narrados — toque para assistir</h2>
+<div class="reels">
+<figure><video controls preload="metadata" poster="assets/reels/01-ansiedade-nao-e-frescura-capa.jpg" src="assets/reels/01-ansiedade-nao-e-frescura.mp4"></video><figcaption>Ansiedade não é frescura</figcaption></figure>
+<figure><video controls preload="metadata" poster="assets/reels/02-nem-todo-pensamento-e-fato-capa.jpg" src="assets/reels/02-nem-todo-pensamento-e-fato.mp4"></video><figcaption>Nem todo pensamento é um fato</figcaption></figure>
+<figure><video controls preload="metadata" poster="assets/reels/03-desacelere-respiracao-capa.jpg" src="assets/reels/03-desacelere-respiracao.mp4"></video><figcaption>Desacelere: respiração guiada</figcaption></figure>
+<figure><video controls preload="metadata" poster="assets/reels/04-comportamento-comunica-capa.jpg" src="assets/reels/04-comportamento-comunica.mp4"></video><figcaption>Comportamento também comunica</figcaption></figure>
+</div>
+<p><small>Narração de apresentação da prévia, com voz gerada por IA; no pacote final ajustamos voz, legenda e capa no seu padrão.</small></p></section>
+
+<section class="reveal" id="plano"><h2>Investimento</h2>
+<div class="grid">
+<div class="card plan"><span class="tag">PLANO VITRINE</span><div class="price">R$ 299</div>
+<ul><li>Site vitrine limpo, com efeitos leves e botões destacados</li>
+<li>Vitrine com Guia da Ansiedade TCC + Diário de Pensamentos</li>
+<li>Gateway de pagamento + link único para a bio</li>
+<li>Logo, bio nova e 5 capas de destaques</li>
+<li>8 reels narrados + 8 carrosséis (prévia: 4 de cada)</li></ul>
+<p><b>Pix:</b> R$ 149,50 de entrada + R$ 149,50 na entrega<br>Ou em até 3x no cartão, com a taxa da maquininha somada nas parcelas</p></div>
+
+<div class="card plan featured"><span class="tag">APP + DASHBOARD</span><div class="price">R$ 350</div>
+<ul><li>Tudo do Plano Vitrine</li><li>App de agendamento online integrado ao site</li><li>Cliente escolhe horário e você recebe organizado</li></ul>
+<p><b>Pix:</b> R$ 175 de entrada + R$ 175 na entrega<br>Ou em até 3x no cartão, com a taxa da maquininha somada nas parcelas</p></div>
+</div>
+<p><small>Ajustes na página: 2 inclusos no primeiro mês. Depois, R$ 100 por ajuste.</small></p></section>
+
+<section class="reveal"><h2>Próximos passos</h2>
+<div class="grid3 steps">
+<div class="card"><h3>Você aprova</h3><p>Aprova a proposta com app + dashboard e confirma textos, fotos, horários e produtos.</p></div>
+<div class="card"><h3>A gente finaliza</h3><p>Completamos os 8 + 8, ligamos gateway/agendamento e conferimos como cliente.</p></div>
+<div class="card"><h3>Vai para a bio</h3><p>Link único no perfil, destaques novos e conteúdo pronto para postar.</p></div>
+</div>
+<div class="actions"><a class="btn" href="./site/" target="_blank" rel="noopener">Rever o seu site →</a></div>
+<p style="text-align:center;margin-top:40px"><a class="btn" href="https://wa.me/5516988341462?text=Oi%2C%20Jhoni%21%20Vi%20a%20proposta%20da%20ANEXOLAB%20e%20quero%20conversar.%20Aqui%20%C3%A9%20a%20Emily." target="_blank" rel="noopener">Falar no WhatsApp →</a></p>
+<footer>ANEXOLAB Studio • Proposta preparada para Emily Psico<br>
+<small>Prévia em simulação: nenhum pagamento ou agendamento real. Psicoeducação não substitui terapia. CRP 12/25708.</small></footer>
+</section>
+</div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>

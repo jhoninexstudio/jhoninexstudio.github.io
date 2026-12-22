@@ -1,0 +1,268 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Emily Psico | Psicologia TCC</title>
+<style>
+:root{--bg:#fbfbfd;--surface:#fff;--surface2:#f5f5f7;--ink:#1d2738;--muted:#6e7a8d;--line:rgba(29,39,56,.12);--accent:#315a7d;--accent2:#7a5aa6;--accent-soft:#efe9ff;--radius:28px;--shadow:0 18px 50px rgba(29,39,56,.08);--dash-bg:#101c2e;--dash-surface:#182a44;--dash-surface2:#1e3454;--dash-ink:#f5f7fc;--dash-muted:#a9b8cf;--dash-line:rgba(255,255,255,.14);--dash-accent:#38c6dd;--dash-accent2:#b9a7e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.032em;font-weight:760;margin:18px 0}
+h2{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.028em;font-weight:740;margin:0 0 14px}
+h3{letter-spacing:-.018em}p,li{font-size:18px;line-height:1.62;color:var(--muted)}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:700;letter-spacing:-.01em;border-radius:999px;padding:16px 28px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 12px 28px rgba(49,90,125,.22);position:relative;overflow:hidden;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(49,90,125,.26)}
+.btn.ghost{background:rgba(255,255,255,.72);color:var(--accent);border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(14px)}
+.chip{display:inline-block;background:var(--accent-soft);color:var(--accent2);font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:.3s}
+.reveal{opacity:0;transform:translateY(24px);transition:.75s cubic-bezier(.2,.8,.2,1)}.reveal.on{opacity:1;transform:none}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 20px}
+.rail figure{flex:0 0 min(76vw,330px);scroll-snap-align:center;margin:0}
+.rail img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow);display:block}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.reels video{width:100%;aspect-ratio:9/16;object-fit:contain;object-position:center;border-radius:24px;border:1px solid var(--line);background:var(--ink);box-shadow:var(--shadow)}
+.color-legend{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.lg{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid var(--line)}
+.lg:before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid var(--line)}
+.lg-light{background:#fff;color:var(--accent)}.lg-light:before{background:linear-gradient(135deg,#fff,var(--accent-soft))}
+.lg-dark{background:var(--dash-bg);color:var(--dash-ink);border-color:var(--dash-line)}.lg-dark:before{background:linear-gradient(135deg,var(--dash-accent),var(--dash-accent2))}
+footer{text-align:center;color:var(--muted);padding:34px 0 0}
+
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.32;z-index:-1;animation:float 10s ease-in-out infinite}
+.b1{width:340px;height:340px;background:#cfc2ef;top:-100px;right:-80px}.b2{width:300px;height:300px;background:#bcd6ea;bottom:10%;left:-130px;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(24px) scale(1.05)}}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 20px;background:rgba(251,251,253,.78);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+header img{width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:center}header b{font-size:20px;letter-spacing:-.02em}header small{display:block;color:var(--accent);font-weight:700;letter-spacing:.06em}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5),transparent 70%);transform:translateX(-120%);animation:shine 3.4s infinite}
+.btn.ghost:after{display:none}@keyframes shine{55%,100%{transform:translateX(120%)}}
+.pulse{animation:pulse 2.4s infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(122,90,166,.14),0 14px 30px rgba(49,90,125,.24)}}
+main{max-width:1120px;margin:auto;padding:0 20px 110px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:54px 0 36px}
+.hero p{font-size:20px}.hero-photo{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;border-radius:36px;border:1px solid var(--line);box-shadow:var(--shadow)}
+section{padding:52px 0;border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card:hover{transform:translateY(-5px)}.card img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-position:center;display:block;border-radius:20px;border:1px solid var(--line)}
+.tabs{display:inline-flex;gap:4px;flex-wrap:wrap;margin:20px 0;padding:4px;background:var(--surface2);border:1px solid var(--line);border-radius:999px}
+.tab{border:0;background:transparent;color:var(--muted);font-weight:700;border-radius:999px;padding:11px 18px;cursor:pointer;transition:.25s;font:inherit}
+.tab.active{background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(29,39,56,.12)}
+.panel{display:none;background:var(--surface);border-radius:var(--radius);padding:30px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.panel.active{display:block;animation:fade .45s}@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.breathe{text-align:center;background:linear-gradient(145deg,#eef4fc,#f3effc);border:1px solid var(--line);border-radius:36px;padding:38px 22px}
+.circle{width:190px;height:190px;margin:26px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b9a7e6 58%,#7fb3d5);display:grid;place-items:center;color:var(--ink);font-weight:800;font-size:22px;transition:transform 4s ease-in-out;box-shadow:0 20px 45px rgba(122,90,166,.24)}
+.circle.in{transform:scale(1.28)}.circle.out{transform:scale(.92)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;margin:12px 0}
+summary{font-weight:750;cursor:pointer;font-size:19px;letter-spacing:-.015em}
+.sticky{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;text-align:center}.sticky a{width:min(520px,100%)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:30px}.cards,.reels{grid-template-columns:1fr 1fr}.hero-photo{max-height:none}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.reels{grid-template-columns:1fr 1fr}.tabs{border-radius:26px}}
+/* ===== MESMO LAYOUT, SÓ MUDA A COR =====
+   Claro (branco/azul-lilás) = paciente: site + app de agendamento
+   Escuro (azul-marinho/ciano) = dashboard da Emily
+   Mesmos cards, raios, linhas finas, pills e tipografia nos dois. */
+.appwrap{margin:30px 0;padding:clamp(22px,4vw,44px);border-radius:38px;background:var(--surface2);border:1px solid var(--line);box-shadow:var(--shadow)}
+.apphead{display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap}
+.apphead p{max-width:680px}.demo-badge{background:#fff;color:var(--accent2);font-weight:800;padding:9px 14px;border-radius:999px;border:1px solid var(--line)}
+.appgrid{display:grid;grid-template-columns:minmax(300px,390px) 1fr;gap:24px;margin-top:24px;align-items:start}
+.phone,.dash{border-radius:32px;padding:22px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.phone{background:var(--surface);color:var(--ink)}
+.phone-top,.dash-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.phone-top b{font-size:20px;letter-spacing:-.02em}.phone-top small{color:var(--muted);font-weight:700}
+.avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center top;border:1px solid var(--line)}
+.app-label{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent2);margin:18px 2px 8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chipbtn{border:1px solid var(--line);background:#fff;color:var(--accent);border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer;font:inherit;transition:.2s}
+.chipbtn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.chipbtn:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.datechips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.datechips .chipbtn{border-radius:16px;padding:10px 4px;text-align:center}
+.datechips small{display:block;font-size:11px;text-transform:uppercase}
+.field{width:100%;border:1px solid var(--line);background:var(--surface2);border-radius:16px;padding:14px;font:inherit;margin-top:8px;color:var(--ink)}
+.field:focus{outline:2px solid rgba(122,90,166,.45);background:#fff}
+.summary{background:var(--accent-soft);border:1px solid var(--line);border-radius:20px;padding:16px;margin:18px 0;line-height:1.5}
+.summary b{color:var(--accent2)}.confirm{width:100%;text-align:center}
+.privacy{font-size:12px;color:var(--muted);text-align:center;line-height:1.45}
+.toast{display:none;margin-top:14px;background:var(--dash-bg);color:var(--dash-ink);border-radius:18px;padding:15px;line-height:1.5}
+.toast.show{display:block}
+/* Dashboard: MESMO layout do app, tema escuro */
+.dash{background:linear-gradient(160deg,var(--dash-bg),#16273f);color:var(--dash-ink);border-color:var(--dash-line)}
+.dash-top{border-bottom-color:var(--dash-line)}
+.dash-top h3{font-size:27px;margin:2px 0;letter-spacing:-.025em}.dash-top p{margin:0;color:var(--dash-muted);font-size:16px}
+.dash-eyebrow{font-weight:800;color:var(--dash-accent);letter-spacing:.12em;font-size:12px}
+.live{background:rgba(56,198,221,.14);color:#7fe3f2;border:1px solid var(--dash-line);border-radius:999px;padding:8px 12px;font-weight:800}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.metric{background:var(--dash-surface);border:1px solid var(--dash-line);border-radius:22px;padding:16px}
+.metric small{color:var(--dash-muted);font-weight:800;letter-spacing:.06em}
+.metric strong{display:block;font-size:32px;color:#fff;margin:4px 0;letter-spacing:-.03em}
+.metric span{font-size:13px;color:var(--dash-accent2);font-weight:700}
+.dashgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.panelbox{background:var(--dash-surface);border:1px solid var(--dash-line);border-radius:24px;padding:18px}
+.panelbox h4{margin:0 0 14px;font-size:19px;letter-spacing:-.018em}
+.timeline{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;background:var(--dash-surface2);border:1px solid var(--dash-line);border-radius:17px;padding:12px}
+.slot time{font-weight:800;color:var(--dash-accent)}.slot p{margin:2px 0;color:var(--dash-muted);font-size:14px}
+.status{font-size:12px;font-weight:800;border-radius:999px;padding:6px 9px;background:rgba(56,198,221,.16);color:#7fe3f2;border:1px solid var(--dash-line)}
+.status.wait{background:rgba(255,190,90,.16);color:#ffcf87}
+.status.done{background:rgba(185,167,230,.18);color:#d6c9f5}
+.request{border:1px solid var(--dash-line);background:var(--dash-surface2);border-radius:18px;padding:14px;margin-bottom:10px}
+.request p{margin:4px 0;color:var(--dash-muted);font-size:16px}
+.req-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mini{border:0;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;background:var(--dash-accent);color:#0b2233;font:inherit}
+.mini.alt{background:rgba(255,255,255,.10);color:#fff;border:1px solid var(--dash-line)}
+.mini.warn{background:rgba(255,190,90,.2);color:#ffcf87}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;height:128px;margin-top:8px}
+.day{text-align:center;font-size:12px;color:var(--dash-muted)}
+.bar{margin:0 auto 7px;width:24px;border-radius:999px;background:linear-gradient(var(--dash-accent),var(--dash-accent2))}
+.organized{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.org{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px}
+.org b{display:block;font-size:18px;margin-bottom:6px;letter-spacing:-.018em}.org p{margin:0;line-height:1.55;font-size:16px}
+@media(max-width:900px){.appgrid,.dashgrid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.organized{grid-template-columns:1fr}.phone{max-width:430px;margin:auto;width:100%}}
+@media(max-width:520px){.slot{grid-template-columns:50px 1fr}.slot .status{grid-column:2;width:max-content}.dash,.phone{padding:16px}.appwrap{border-radius:28px}}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<header><img src="../assets/logo-header.jpg" alt="Logo Emily Psico"><div><b>Emily Psico</b><small>PSICOLOGIA • TCC • CRP 12/25708</small></div></header>
+<main>
+<div class="hero reveal">
+<div><span class="chip">Joinville + atendimento online</span>
+<h1>Entender a mente, um passo de cada vez.</h1>
+<p>Sou Emily Rosenbrock Pereira, psicóloga especialista em Terapia Cognitivo-Comportamental e psicóloga escolar em 4 CEIs de Joinville.</p>
+<div class="actions"><a class="btn pulse" href="#app-agendamento">Agendar pelo app →</a><a class="btn ghost" href="#vitrine">Conhecer a vitrine</a></div></div>
+<img loading="lazy" decoding="async" class="hero-photo" src="../assets/clone/04-retrato-profissional-limpo.jpg" alt="Emily Psico">
+</div>
+
+<section class="reveal"><h2>Como posso ajudar</h2>
+<div class="tabs" role="tablist">
+<button class="tab active" data-p="ansiedade">Ansiedade</button><button class="tab" data-p="pensamentos">Pensamentos</button>
+<button class="tab" data-p="escola">Escola</button><button class="tab" data-p="online">Online</button></div>
+<div class="panel active" id="ansiedade"><h3>Ansiedade não é frescura</h3><p>É o corpo em alerta, mesmo sem perigo real. Na TCC, aprendemos a reconhecer os sinais e responder com mais calma.</p></div>
+<div class="panel" id="pensamentos"><h3>Nem todo pensamento é um fato</h3><p>Anotar, questionar e buscar outra leitura faz parte do trabalho com pensamentos automáticos.</p></div>
+<div class="panel" id="escola"><h3>Comportamento também comunica</h3><p>Escuta da criança, da família e da equipe para construir caminhos de aprendizagem e convivência.</p></div>
+<div class="panel" id="online"><h3>Terapia online em TCC</h3><p>Encontros por vídeo, metas combinadas e exercícios entre as sessões, no seu ritmo e de onde você estiver.</p></div>
+</section>
+
+<section class="reveal"><div class="breathe"><h2>Desacelere comigo</h2><p>Toque no botão e acompanhe o círculo: inspire, segure e solte devagar.</p>
+<div class="circle" id="circle">Pronta?</div><button class="btn" id="breathBtn">Começar respiração</button>
+<p><small>Psicoeducação não substitui terapia.</small></p></div></section>
+
+<section class="reveal" id="vitrine"><h2>Vitrine de apoio</h2><p>Materiais de psicoeducação para acompanhar o processo terapêutico. <b>Prévia em simulação, sem cobrança.</b></p>
+<div class="cards">
+<article class="card"><img loading="lazy" decoding="async" src="../assets/ilustra-respiracao-card.jpg" alt=""><h3>Guia da Ansiedade TCC</h3><p>Sinais, respiração e primeiros passos para sair do modo alerta.</p><button class="btn ghost demo">Quero conhecer</button></article>
+<article class="card"><img loading="lazy" decoding="async" src="../assets/ilustra-pensamentos-card.jpg" alt=""><h3>Diário de Pensamentos</h3><p>Anote, questione e encontre outra leitura para o pensamento automático.</p><button class="btn ghost demo">Quero conhecer</button></article>
+<article class="card"><img loading="lazy" decoding="async" src="../assets/ilustra-online-card.jpg" alt=""><h3>Sessão online</h3><p>Escuta e prática em TCC, por vídeo, de onde você estiver.</p><a class="btn" href="#app-agendamento">Agendar pelo app</a></article>
+</div><p id="demoMsg" aria-live="polite"></p></section>
+
+<section class="reveal"><h2>Carrosséis para salvar</h2><p>Arraste para o lado →</p><div class="rail">
+<figure><img loading="lazy" decoding="async" src="../assets/carrosseis/01-ansiedade/slide-1.jpg" alt="Ansiedade não é frescura"></figure>
+<figure><img loading="lazy" decoding="async" src="../assets/carrosseis/02-pensamentos/slide-1.jpg" alt="Nem todo pensamento é um fato"></figure>
+<figure><img loading="lazy" decoding="async" src="../assets/carrosseis/03-respiracao/slide-1.jpg" alt="Respire em 4 tempos"></figure>
+<figure><img loading="lazy" decoding="async" src="../assets/carrosseis/04-escola/slide-1.jpg" alt="Comportamento também comunica"></figure>
+</div></section>
+
+<section class="reveal"><h2>Reels narrados</h2><div class="reels">
+<video controls preload="metadata" poster="../assets/reels/01-ansiedade-nao-e-frescura-capa.jpg" src="../assets/reels/01-ansiedade-nao-e-frescura.mp4"></video>
+<video controls preload="metadata" poster="../assets/reels/02-nem-todo-pensamento-e-fato-capa.jpg" src="../assets/reels/02-nem-todo-pensamento-e-fato.mp4"></video>
+<video controls preload="metadata" poster="../assets/reels/03-desacelere-respiracao-capa.jpg" src="../assets/reels/03-desacelere-respiracao.mp4"></video>
+<video controls preload="metadata" poster="../assets/reels/04-comportamento-comunica-capa.jpg" src="../assets/reels/04-comportamento-comunica.mp4"></video>
+</div></section>
+
+
+<section class="reveal appwrap" id="app-agendamento">
+ <div class="apphead"><div><span class="demo-badge">APP + DASHBOARD INCLUSOS</span><h2>Agendar fácil. Organizar sem bagunça.</h2><p>O paciente escolhe o horário no site. A Emily recebe tudo organizado no painel: solicitações, agenda da semana, confirmações, pagamentos e lembretes.</p></div><span class="demo-badge">Demonstração interativa</span></div>
+ <div class="color-legend"><span class="lg lg-light">Claro = paciente agenda</span><span class="lg lg-dark">Escuro azul = dashboard da Emily</span></div>
+ <p style="margin:8px 0 0"><small>Mesmo layout nos dois — só muda a cor, pra nunca confundir quem está vendo o quê.</small></p>
+ <div class="appgrid">
+  <div class="phone" aria-label="Aplicativo de agendamento">
+   <div class="phone-top"><div><small>Emily Psico • TCC</small><b style="display:block">Agende sua sessão</b></div><img loading="lazy" decoding="async" class="avatar" src="../assets/clone/04-retrato-profissional-limpo.jpg" alt="Emily"></div>
+   <div class="app-label">1 • TIPO DE ATENDIMENTO</div>
+   <div class="chips" id="serviceChips"><button class="chipbtn active" data-service="Sessão TCC online">Sessão TCC online</button><button class="chipbtn" data-service="Primeira conversa online">Primeira conversa</button><button class="chipbtn" data-service="Orientação escola/família">Escola / família</button></div>
+   <div class="app-label">2 • ESCOLHA O DIA</div><div class="datechips" id="dateChips"></div>
+   <div class="app-label">3 • HORÁRIOS DISPONÍVEIS</div><div class="chips" id="timeChips"></div>
+   <div class="app-label">4 • SEUS DADOS</div>
+   <input class="field" id="patientName" placeholder="Seu nome" autocomplete="name">
+   <input class="field" id="patientPhone" placeholder="WhatsApp para confirmação" inputmode="tel" autocomplete="tel">
+   <div class="summary" id="bookingSummary"></div>
+   <button class="btn pulse confirm" id="confirmBooking">Solicitar agendamento →</button>
+   <div class="toast" id="bookingToast" role="status"></div>
+   <p class="privacy">Prévia em simulação: nenhum dado é enviado ou salvo. No sistema final, confirmação e lembrete chegam pelo canal combinado.</p>
+  </div>
+  <div class="dash" aria-label="Dashboard da Emily">
+   <div class="dash-top"><div><small class="dash-eyebrow">ÁREA DA EMILY • DASHBOARD</small><h3>Dashboard organizado</h3><p>Hoje, semana e pendências em uma tela só.</p></div><span class="live">● Agenda sincronizada</span></div>
+   <div class="metrics">
+    <div class="metric"><small>SESSÕES HOJE</small><strong id="metricToday">4</strong><span>próxima às 14h</span></div>
+    <div class="metric"><small>AGUARDANDO</small><strong id="metricPending">2</strong><span>confirmação</span></div>
+    <div class="metric"><small>SEMANA</small><strong>17</strong><span>sessões marcadas</span></div>
+    <div class="metric"><small>OCUPAÇÃO</small><strong>82%</strong><span>horários preenchidos</span></div>
+   </div>
+   <div class="dashgrid">
+    <div class="panelbox"><h4>Agenda de hoje</h4><div class="timeline" id="todayTimeline">
+      <div class="slot"><time>09:00</time><div><b>Paciente M.</b><p>Sessão TCC online • 50 min</p></div><span class="status done">Concluída</span></div>
+      <div class="slot"><time>11:00</time><div><b>Paciente R.</b><p>Sessão TCC online • 50 min</p></div><span class="status">Confirmada</span></div>
+      <div class="slot"><time>14:00</time><div><b>Paciente A.</b><p>Primeira conversa online</p></div><span class="status">Confirmada</span></div>
+      <div class="slot"><time>16:30</time><div><b>Equipe escolar</b><p>Orientação escola/família</p></div><span class="status wait">Lembrete enviado</span></div>
+    </div></div>
+    <div class="panelbox"><h4>Solicitações novas</h4><div id="requestList">
+      <article class="request"><b>Paciente L.</b><p>Amanhã • 10:00 • Sessão TCC online</p><span class="status wait">Aguardando</span><div class="req-actions"><button class="mini approve">Confirmar</button><button class="mini alt">Reagendar</button></div></article>
+      <article class="request"><b>Paciente C.</b><p>Sexta • 15:30 • Primeira conversa</p><span class="status wait">Aguardando</span><div class="req-actions"><button class="mini approve">Confirmar</button><button class="mini alt">Reagendar</button></div></article>
+    </div><p style="color:var(--dash-muted);font-size:13px">Dados de demonstração, só iniciais — privacidade primeiro.</p></div>
+   </div>
+   <div class="dashgrid" style="margin-top:16px">
+    <div class="panelbox"><h4>Semana em um olhar</h4><div class="week" id="weekBars"></div></div>
+    <div class="panelbox"><h4>Financeiro e vitrine</h4><div class="timeline">
+      <div class="slot"><time>Pix</time><div><b>Pagamentos confirmados</b><p>Sessões e materiais em simulação</p></div><span class="status">Em dia</span></div>
+      <div class="slot"><time>Guia</time><div><b>Guia da Ansiedade TCC</b><p>Vitrine ligada ao site</p></div><span class="status done">Ativo</span></div>
+      <div class="slot"><time>Diário</time><div><b>Diário de Pensamentos</b><p>Entrega digital organizada</p></div><span class="status done">Ativo</span></div>
+    </div></div>
+   </div>
+  </div>
+ </div>
+ <div class="organized">
+  <div class="org"><b>Paciente sem fricção</b><p>Escolhe serviço, dia e horário em menos de um minuto, direto do link da bio.</p></div>
+  <div class="org"><b>Emily no controle</b><p>Confirma, reagenda, bloqueia horários e enxerga a semana sem planilha solta.</p></div>
+  <div class="org"><b>Tudo conectado</b><p>Site, vitrine, pagamento, lembretes e conteúdo no mesmo sistema visual.</p></div>
+ </div>
+</section>
+<section class="reveal" id="agenda"><h2>Perguntas frequentes</h2>
+<details open><summary>Como funciona a primeira conversa?</summary><p>Você escolhe um horário no app, conta o que procura e combinamos os próximos passos. Nesta prévia, o agendamento é simulação.</p></details>
+<details><summary>Atendimento online funciona para mim?</summary><p>Encontros por vídeo, com metas e exercícios entre sessões. A indicação é avaliada caso a caso.</p></details>
+<details><summary>Psicoeducação substitui terapia?</summary><p>Não. Conteúdos e materiais apoiam o processo, mas não substituem acompanhamento psicológico.</p></details>
+</section>
+<footer>Emily Rosenbrock Pereira • CRP 12/25708 • Joinville + online<br>@emily_psico</footer>
+</main>
+<div class="sticky"><a class="btn pulse" href="#app-agendamento">Agendar pelo app →</a></div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.p).classList.add('active')});
+document.querySelectorAll('.demo').forEach(b=>b.onclick=()=>{document.getElementById('demoMsg').textContent='Prévia em simulação — nenhum pagamento ou agendamento real foi feito.';document.getElementById('demoMsg').scrollIntoView({behavior:'smooth',block:'center'})});
+const circle=document.getElementById('circle');let breathing=false;
+document.getElementById('breathBtn').onclick=async e=>{if(breathing)return;breathing=true;e.target.textContent='Respirando…';
+for(let i=0;i<3;i++){circle.textContent='Inspire • 4';circle.className='circle in';await new Promise(r=>setTimeout(r,4000));
+circle.textContent='Segure';await new Promise(r=>setTimeout(r,1800));
+circle.textContent='Solte devagar';circle.className='circle out';await new Promise(r=>setTimeout(r,4000))}
+circle.textContent='Muito bem';e.target.textContent='Respirar de novo';breathing=false};
+</script>
+<script>
+(function(){
+ const state={service:'Sessão TCC online',date:null,time:'14:00'};
+ const dateBox=document.getElementById('dateChips'),timeBox=document.getElementById('timeChips'),summary=document.getElementById('bookingSummary');
+ const fmt=new Intl.DateTimeFormat('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
+ let added=0;
+ for(let i=1;added<8;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()===0)continue;const b=document.createElement('button');b.className='chipbtn'+(added===0?' active':'');b.innerHTML='<small>'+fmt.format(d).split(',')[0]+'</small>'+d.getDate()+'/'+String(d.getMonth()+1).padStart(2,'0');b.dataset.label=fmt.format(d);b.onclick=()=>{dateBox.querySelectorAll('.chipbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.date=b.dataset.label;render()};dateBox.appendChild(b);if(added===0)state.date=b.dataset.label;added++}
+ ['09:00','10:30','14:00','15:30','17:00','19:00'].forEach((t,i)=>{const b=document.createElement('button');b.className='chipbtn'+(t===state.time?' active':'');b.textContent=t;if(i===1){b.disabled=true;b.title='Horário ocupado'}b.onclick=()=>{timeBox.querySelectorAll('.chipbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.time=t;render()};timeBox.appendChild(b)});
+ document.querySelectorAll('#serviceChips .chipbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#serviceChips .chipbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.service=b.dataset.service;render()});
+ function render(){summary.innerHTML='<b>Resumo:</b><br>'+state.service+'<br>'+state.date+' às '+state.time+'<br><small>Você recebe a confirmação após a Emily aprovar.</small>'}
+ render();
+ const pending=document.getElementById('metricPending');
+ function bindApprove(scope){scope.querySelectorAll('.approve').forEach(b=>b.onclick=()=>{const card=b.closest('.request');card.querySelector('.status').textContent='Confirmada';card.querySelector('.status').className='status';b.textContent='Confirmado ✓';b.disabled=true;pending.textContent=Math.max(0,parseInt(pending.textContent)-1)})}
+ bindApprove(document);
+ document.getElementById('confirmBooking').onclick=()=>{
+  const name=document.getElementById('patientName').value.trim(),phone=document.getElementById('patientPhone').value.trim(),toast=document.getElementById('bookingToast');
+  if(!name||phone.replace(/\D/g,'').length<10){toast.className='toast show';toast.textContent='Preencha nome e WhatsApp válido para testar a solicitação.';return}
+  const initial=name.split(/\s+/).map(x=>x[0]).slice(0,2).join('.').toUpperCase()+'.';
+  const card=document.createElement('article');card.className='request';card.innerHTML='<b>Paciente '+initial+'</b><p>'+state.date+' • '+state.time+' • '+state.service+'</p><span class="status wait">Nova solicitação</span><div class="req-actions"><button class="mini approve">Confirmar</button><button class="mini alt">Reagendar</button></div>';
+  document.getElementById('requestList').prepend(card);bindApprove(card);pending.textContent=parseInt(pending.textContent)+1;
+  toast.className='toast show';toast.innerHTML='<b>Solicitação enviada para o dashboard ✓</b><br>Veja ao lado: ela já entrou em “Solicitações novas”. Código de demonstração: EMILY-'+Math.floor(1000+Math.random()*9000);
+  card.scrollIntoView({behavior:'smooth',block:'center'});
+ };
+ const heights=[42,68,55,82,74,38,18],days=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+ document.getElementById('weekBars').innerHTML=heights.map((h,i)=>'<div class="day"><div class="bar" style="height:'+h+'px"></div>'+days[i]+'</div>').join('');
+})();
+</script>
+</body></html>
