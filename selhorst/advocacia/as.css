@@ -166,4 +166,7 @@ h1{font-size:clamp(44px,7vw,100px);line-height:1.01;max-width:9.500em}.as-capa .
 .as-som span{max-width:110px;overflow:hidden;white-space:nowrap;transition:max-width .5s var(--sai),opacity .3s}
 .as-som.as-min{padding:0 15px;gap:0}.as-som.as-min span{max-width:0;opacity:0}
 .as-som[aria-pressed=true] u:nth-child(1){height:9px}.as-som[aria-pressed=true] u:nth-child(2){height:18px}.as-som[aria-pressed=true] u:nth-child(3){height:12px}.as-som[aria-pressed=true] u:nth-child(4){height:7px}
+/* chama o toque ate a pessoa usar */
+.as-som[aria-pressed=false]:not(.as-min){background:linear-gradient(135deg,#F0CFA0,#BD8852);color:#061340;border-color:#F0CFA0}.as-som[aria-pressed=false]:not(.as-min) u{background:#061340}
+.as-som[aria-pressed=false]:not(.as-usado) u{animation:asbarra 1.1s ease-in-out infinite alternate}.as-som u:nth-child(2){animation-delay:-.4s!important}.as-som u:nth-child(3){animation-delay:-.8s!important}.as-som u:nth-child(4){animation-delay:-.2s!important}@keyframes asbarra{to{height:17px}}@media(prefers-reduced-motion:reduce){.as-som u{animation:none!important}}
 @media print{.as-som{display:none}}

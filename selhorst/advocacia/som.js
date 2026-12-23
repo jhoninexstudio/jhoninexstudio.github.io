@@ -2,7 +2,7 @@
 (function(){'use strict';
 function motor(c){
  var R=Math.random,sai=c.createDynamicsCompressor(),fx=c.createGain(),mestre=c.createGain(),seco=c.createGain(),eco=c.createGain(),cv=c.createConvolver();
- sai.threshold.value=-14;sai.ratio.value=5;sai.attack.value=.004;sai.release.value=.2;mestre.connect(sai);sai.connect(c.destination);fx.gain.value=2.3;fx.connect(mestre);seco.connect(fx);eco.connect(cv);cv.connect(fx);
+ sai.threshold.value=-10;sai.ratio.value=8;sai.attack.value=.004;sai.release.value=.2;mestre.connect(sai);sai.connect(c.destination);fx.gain.value=4.6;fx.connect(mestre);seco.connect(fx);eco.connect(cv);cv.connect(fx);
  var n=c.sampleRate*2.4|0,ir=c.createBuffer(2,n,c.sampleRate),k,i;for(k=0;k<2;k++){var d=ir.getChannelData(k),b=0;for(i=0;i<n;i++){var x=i/n;b+=((R()*2-1)-b)*(.55-.42*x);d[i]=b*Math.pow(1-x,2.6)*(i<900?i/900:1)}}cv.buffer=ir;
  var ru=c.createBuffer(1,c.sampleRate*2,c.sampleRate),q=ru.getChannelData(0);for(i=0;i<q.length;i++)q[i]=R()*2-1;
  function via(g,pan,mol,bus){var p=c.createStereoPanner?c.createStereoPanner():c.createGain();if(p.pan)p.pan.value=Math.max(-1,Math.min(1,pan||0));g.connect(p);p.connect(bus||seco);if(mol){var m=c.createGain();m.gain.value=mol;p.connect(m);m.connect(eco);if(bus)bus.manda.push(m)}}
@@ -29,9 +29,9 @@ function motor(c){
  clique:function(){var t=c.currentTime+.004;sopro(t,.002,.03,.03,2100,1400,1.2,0,.15);sino(880,t,.010,.16,0,OURO,.25)},
  liga:function(){var t=c.currentTime+.02;[293.66,440,739.99].forEach(function(f,i){sino(f,t+i*.07,.03,.9,0,OURO,.7)})}};
  // trilha sonora: toca abafada e acende (abre o brilho e sobe) quando o ouro corre na tela
- var mf=c.createBiquadFilter(),mg=c.createGain(),mo=null;mf.type='lowpass';mf.frequency.value=1100;mf.Q.value=.4;mg.gain.value=0;mf.connect(mg);mg.connect(mestre);
- S.musica=function(buf){if(mo)return;mo=c.createBufferSource();mo.buffer=buf;mo.loop=true;mo.loopStart=1;mo.loopEnd=1+55.6521768707;mo.connect(mf);mo.start(c.currentTime+.02,1);mg.gain.setTargetAtTime(.23,c.currentTime,.7)};
- S.acende=function(q,dur){var t=c.currentTime;mf.frequency.cancelScheduledValues(t);mg.gain.cancelScheduledValues(t);mf.frequency.setTargetAtTime(1100+q*9500,t,.35);mg.gain.setTargetAtTime(.23+.13*q,t,.45);mf.frequency.setTargetAtTime(1100,t+dur,1.1);mg.gain.setTargetAtTime(.23,t+dur,1.1)};
+ var mf=c.createBiquadFilter(),mg=c.createGain(),mo=null;mf.type='lowpass';mf.frequency.value=2600;mf.Q.value=.4;mg.gain.value=0;mf.connect(mg);mg.connect(mestre);
+ S.musica=function(buf){if(mo)return;mo=c.createBufferSource();mo.buffer=buf;mo.loop=true;mo.loopStart=1;mo.loopEnd=1+55.6521768707;mo.connect(mf);mo.start(c.currentTime+.02,1);mg.gain.setTargetAtTime(.62,c.currentTime,.35)};
+ S.acende=function(q,dur){var t=c.currentTime;mf.frequency.cancelScheduledValues(t);mg.gain.cancelScheduledValues(t);mf.frequency.setTargetAtTime(2600+q*9000,t,.35);mg.gain.setTargetAtTime(.62+.22*q,t,.45);mf.frequency.setTargetAtTime(2600,t+dur,1.1);mg.gain.setTargetAtTime(.62,t+dur,1.1)};
  // o bronze subindo na estatua: so soa enquanto a pessoa rola
  var g=c.createGain(),lp=c.createBiquadFilter();g.gain.value=0;lp.type='lowpass';lp.frequency.value=500;lp.connect(g);via(g,0,.5);var viva=0,os=[];
  S.corre=function(p,vel){if(!viva){viva=1;[[73.42,.5],[146.83,.4],[220,.3],[293.66,.16],[440.6,.12]].forEach(function(z){var o=c.createOscillator(),h=c.createGain();o.type='sawtooth';o.frequency.value=z[0]*(1+(R()-.5)*.004);h.gain.value=z[1];o.connect(h);h.connect(lp);o.start();os.push(o)})}
@@ -42,10 +42,12 @@ var A=window.AudioContext||window.webkitAudioContext;if(!A)return;
 var b=document.createElement('button'),m=null,pediu=false,on=false,para=null;b.type='button';b.className='as-som as-vd';b.setAttribute('aria-pressed','false');b.innerHTML='<i aria-hidden="true"><u></u><u></u><u></u><u></u></i><span>Ativar som</span>';document.body.appendChild(b);
 // se o navegador barrar o arquivo, a mesma trilha vem embutida
 function reserva(){return new Promise(function(o,e){var s=document.createElement('script');s.src='trilha.js';s.onerror=e;s.onload=function(){var t=atob(window.asMp3),u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i);window.asMp3=null;o(u.buffer)};document.head.appendChild(s)})}
-function estado(){b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'Som ligado':'Ativar som'}
+function solta(){if(on&&m&&m.c.state!=='running'){var r=m.c.resume();if(r&&r.then)r.then(estado,function(){})}}
+['touchend','pointerup','click','keydown'].forEach(function(n){addEventListener(n,solta,{passive:true,capture:true})});
+function estado(){b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?(m.c.state==='running'||!m.c.onstatechange?'Som ligado':'Toque na tela'):'Ativar som'}
 // quem chama so chama: desligado nao faz nada
 window.asSom=function(q,x,y){if(!on||!m||document.hidden)return;if(q==='trilha'){if(para)para();para=m.trilha();return}if(q==='cala'){if(para)para();para=null;return}if(m[q])m[q](x,y)};
-b.addEventListener('click',function(){if(!m){try{m=motor(new A())}catch(e){b.remove();return}}on=!on;var c=m.c;if(on){if(c.resume)c.resume();m.mestre.gain.cancelScheduledValues(0);m.mestre.gain.setTargetAtTime(1,c.currentTime,.03);if(!pediu){pediu=true;fetch('trilha.mp3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(reserva).then(function(a){return new Promise(function(o,e){c.decodeAudioData(a,o,e)})}).then(function(u){m.musica(u);window.asTrilha=1}).catch(function(){pediu=false})}var ev=new Event('as-som');window.asSomPegou=false;dispatchEvent(ev);if(!window.asSomPegou)m.liga()}else{m.mestre.gain.setTargetAtTime(0,c.currentTime,.06);if(para)para();para=null;setTimeout(function(){if(!on&&c.suspend)c.suspend()},400)}estado()});
+b.addEventListener('click',function(){b.classList.add('as-usado');if(!m){try{m=motor(new A());m.c.onstatechange=function(){estado()}}catch(e){b.remove();return}}on=!on;var c=m.c;if(on){if(c.resume)c.resume();m.mestre.gain.cancelScheduledValues(0);m.mestre.gain.setTargetAtTime(1,c.currentTime,.03);if(!pediu){pediu=true;fetch('trilha.mp3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(reserva).then(function(a){return new Promise(function(o,e){c.decodeAudioData(a,o,e)})}).then(function(u){m.musica(u);window.asTrilha=1}).catch(function(){pediu=false})}var ev=new Event('as-som');window.asSomPegou=false;dispatchEvent(ev);if(!window.asSomPegou)m.liga()}else{m.mestre.gain.setTargetAtTime(0,c.currentTime,.06);if(para)para();para=null;setTimeout(function(){if(!on&&c.suspend)c.suspend()},400)}estado()});
 document.addEventListener('visibilitychange',function(){if(m&&on){if(document.hidden)m.c.suspend();else m.c.resume()}});
 document.addEventListener('click',function(e){if(!on||e.target.closest('.as-som'))return;var a=e.target.closest('.as-area-b');if(a){setTimeout(function(){asSom('abre',a.getAttribute('aria-expanded')==='true')},0);return}if(e.target.closest('summary')){asSom('abre',!e.target.closest('details').open);return}if(e.target.closest('a,button,label'))asSom('clique')});
 addEventListener('scroll',function(){b.classList.toggle('as-min',scrollY>90)},{passive:true});
