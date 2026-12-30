@@ -31,3 +31,4 @@ dialog{border:0;padding:0;margin:auto;background:#000;border-radius:20px;overflo
 .trilho{align-items:flex-start}.trilho img{aspect-ratio:4/5}.capa img,.prox img{aspect-ratio:9/16}.fones .fone img{aspect-ratio:500/1026}.ig .fone img{aspect-ratio:640/1559}.dest img{aspect-ratio:1}
 .trilho img{width:min(76vw,330px);height:calc(min(76vw,330px)*1.25);object-fit:cover}.ig .fone{width:300px}
 html{scroll-padding-bottom:110px}.pac,.ops label{scroll-margin-bottom:110px}
+.ir{margin:-8px 0 34px}a.fone{display:block}
