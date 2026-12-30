@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rs=n=>'R$ '+n.toLocaleString('pt-BR');
 // menu acompanha a rolagem
-const nav=$('nav'),ln=$$('nav a');
+const nav=$('nav'),ln=$$("nav a[href^=\"#\"]");
 const io=new IntersectionObserver(L=>L.forEach(e=>{if(!e.isIntersecting)return;ln.forEach(a=>{const o=a.hash==='#'+e.target.id;a.classList.toggle('on',o);if(o)nav.scrollTo({left:a.offsetLeft-nav.offsetLeft-60,behavior:'smooth'})})}),{rootMargin:'-45% 0px -50% 0px'});$$('main>section').forEach(s=>io.observe(s));
 // reels
 const tela=$('#tela'),v=tela.querySelector('video');
