@@ -19,7 +19,6 @@ const D=[
 const CH='bigstyle-loja-1';let car={};try{car=JSON.parse(localStorage.getItem(CH))||{}}catch{}for(const k in car)if(!um(k)||!(car[k]>0))delete car[k];
 let aba='Todos';const abre=d=>{if(!d.open)d.showModal();document.body.classList.add('t')};$$('dialog').forEach(d=>{d.addEventListener('close',()=>document.body.classList.toggle('t',!!$('dialog[open]')));d.addEventListener('click',e=>{if(e.target===d)d.close()})});
 let tt;const avisa=m=>{const t=$('#toast');t.textContent=m;($('dialog[open]:last-of-type')||document.body).append(t);t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
-const F=['Envio para todo o Brasil','Loja oficial Big Style','Desde 2020 em Joinville','Direto da marca'];$('#faixa').innerHTML=Array(6).fill(F.map(x=>`<span>${x}</span>`).join('')).join('');
 $('.abas').innerHTML=['Todos','Cabelo','Barba','Barbearia'].map(a=>`<button role="tab" data-aba="${a}">${a}</button>`).join('');
 function grade(){const q=nz($('#q').value.trim()),V=D.filter(p=>p.id!=='kit'),N=q?V.filter(p=>nz(p.n).includes(q)):[],L=q?(N.length?N:V.filter(p=>nz(p.t+' '+p.a.join(' ')).includes(q))):V.filter(p=>aba==='Todos'||p.a.includes(aba));
  $$('.abas button').forEach(b=>b.setAttribute('aria-selected',!q&&b.dataset.aba===aba));$('#achou').textContent=q?(L.length?`${L.length} ${L.length>1?'produtos':'produto'} para "${$('#q').value.trim()}"`:'Nada com esse nome. Tente "pomada", "óleo" ou "shampoo".'):'';
