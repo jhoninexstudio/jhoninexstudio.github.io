@@ -169,3 +169,10 @@ dialog{border:0;padding:24px;background:var(--po);color:#171410;color-scheme:lig
 
 .ef{aspect-ratio:3/4;right:2vw}.lado~i::after,#duelo>i::after{top:88%}
 @media(max-width:860px){.ef{right:0;top:44px;height:62svh;aspect-ratio:auto}.ef :is(img,video){object-position:50% 0}}
+
+#som{display:inline-flex;align-items:flex-end;gap:3px;min-height:44px;padding:0 8px 14px;font-weight:600;color:inherit}#som span{margin-left:6px;line-height:16px}
+#som i{width:3px;height:16px;border-radius:2px;background:var(--ou);transform:scaleY(.25);transform-origin:50% 100%;opacity:.7}
+#som[aria-pressed=true] i{opacity:1;animation:som .9s ease-in-out infinite alternate}#som i:nth-child(2){animation-delay:-.5s!important}#som i:nth-child(3){animation-delay:-.2s!important}#som i:nth-child(4){animation-delay:-.7s!important}
+@keyframes som{to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){#som[aria-pressed=true] i{animation:none;transform:scaleY(.8)}}
+@media(max-width:860px){#som{margin-left:auto}#som+#abre-sacola{margin-left:0}}

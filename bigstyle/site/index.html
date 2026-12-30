@@ -4,10 +4,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="site.css"></head><body>
+<link rel="stylesheet" href="site.css?v=2"></head><body>
 <p id="aviso"></p>
 <header id="topo"><a href="#inicio" class="marca"><img src="img/logo.webp" alt="Big Style for Men" width="522" height="506"></a>
 <nav><a href="#linha">Produtos</a><a href="#kits">Kits</a><a href="#evolucao">Evolução</a><a href="#historia">História</a><a href="#revenda">Pra barbearia</a></nav>
+<button id="som" type="button" aria-pressed="false" aria-label="Ligar o som"><i></i><i></i><i></i><i></i><span>Som</span></button>
 <button id="abre-sacola" type="button">Sacola <b id="conta">0</b></button></header>
 <main>
 <section id="inicio"><div class="palco" id="atos"><div class="ceu"><i class="tx e ripa"></i><i class="tx d ripa"></i><i class="som"></i></div><div class="ceu"><i class="tx e couro"></i><i class="tx d couro"></i><i class="som"></i></div><div class="ceu"><i class="tx e veludo"></i><i class="tx d veludo"></i><i class="som"></i></div><div id="ar" aria-hidden="true"></div>
@@ -87,4 +88,4 @@
 
 <dialog id="painel"><div class="tit"><div><h2>Painel do dono</h2><p>Mude aqui e a loja muda na hora.</p></div><button type="button" data-fecha aria-label="Fechar">✕</button></div>
 <label class="av">Aviso no topo do site<input id="p-aviso" maxlength="70"></label><div id="p-lista"></div><div class="pag"><button class="ouro" type="button" data-fecha>Ver a loja</button><button class="linha" type="button" id="p-zera">Voltar ao original</button></div></dialog>
-<script src="site.js"></script></body></html>
+<script src="site.js"></script><script src="som.js" defer></script></body></html>
